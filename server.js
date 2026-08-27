@@ -70,11 +70,33 @@ async function servePrecompressed(req, res, pathname) {
   return false;
 }
 
+/**
+ * Give HTML documents a short browser-side freshness window. Next only sets
+ * `s-maxage` (a shared-cache directive browsers ignore), so every repeat
+ * visit revalidates the document before anything can paint. The page is an
+ * app shell whose data comes from API calls, so a few minutes of freshness
+ * is safe and lets warm navigations start painting immediately.
+ */
+function addHtmlFreshness(req, res, pathname) {
+  if (req.method !== 'GET') return;
+  if (pathname.startsWith('/_next/') || pathname.startsWith('/api/')) return;
+  if (!String(req.headers.accept || '').includes('text/html')) return;
+  const originalWriteHead = res.writeHead;
+  res.writeHead = function patchedWriteHead(...args) {
+    const contentType = String(this.getHeader('content-type') || '');
+    if (contentType.includes('text/html')) {
+      this.setHeader('Cache-Control', 'public, max-age=300, stale-while-revalidate=86400');
+    }
+    return originalWriteHead.apply(this, args);
+  };
+}
+
 app.prepare().then(() => {
   createServer(async (req, res) => {
     try {
       const pathname = (req.url || '/').split('?')[0];
       if (pathname.startsWith(STATIC_PREFIX) && (await servePrecompressed(req, res, pathname))) return;
+      addHtmlFreshness(req, res, pathname);
       await handle(req, res);
     } catch (err) {
       console.error('request error', req.url, err);
