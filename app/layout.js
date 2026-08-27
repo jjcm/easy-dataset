@@ -1,6 +1,7 @@
 import './globals.css';
 import ThemeRegistry from '@/components/ThemeRegistry';
 import I18nProvider from '@/components/I18nProvider';
+import BootShell from '@/components/BootShell';
 import { Toaster } from 'sonner';
 import { Provider } from 'jotai';
 
@@ -16,6 +17,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="zh" suppressHydrationWarning>
       <body suppressHydrationWarning>
+        <BootShell />
         <Provider>
           <ThemeRegistry>
             <I18nProvider>

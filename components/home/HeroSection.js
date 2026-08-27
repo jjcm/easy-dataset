@@ -39,13 +39,15 @@ export default function HeroSection({ onCreateProject }) {
           transition={{ duration: 0.8 }}
         >
           <Typography
-            variant={isMobile ? 'h3' : 'h1'}
+            variant="h1"
             component="h1"
             fontWeight="bold"
             sx={{
               ...styles.gradientTitle(theme),
               letterSpacing: '-1px',
               mb: 3,
+              fontSize: { xs: '1.25rem', sm: '2rem' },
+              lineHeight: { xs: 1.4, sm: 1.2 },
               textShadow: theme.palette.mode === 'dark' ? '0 0 30px rgba(139, 92, 246, 0.3)' : 'none'
             }}
           >
@@ -53,7 +55,7 @@ export default function HeroSection({ onCreateProject }) {
           </Typography>
 
           <Typography
-            variant={isMobile ? 'body1' : 'h5'}
+            variant="body1"
             component={motion.p}
             initial={false}
             animate={{ opacity: 1 }}

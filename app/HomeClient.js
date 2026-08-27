@@ -23,12 +23,6 @@ export default function HomeClient() {
   const [unmigratedProjects, setUnmigratedProjects] = useState([]);
   const [migrationDialogOpen, setMigrationDialogOpen] = useState(false);
 
-  // 应用挂载后移除静态启动壳（见 app/page.js），真实首页在同一帧接替渲染
-  useEffect(() => {
-    const bootShell = document.getElementById('boot-shell');
-    if (bootShell) bootShell.remove();
-  }, []);
-
   useEffect(() => {
     async function fetchProjects() {
       try {

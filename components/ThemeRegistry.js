@@ -318,6 +318,13 @@ export default function ThemeRegistry({ children }) {
     setMounted(true);
   }, []);
 
+  // 应用树首次真实渲染的同一帧移除静态启动壳（见 components/BootShell.js）
+  useEffect(() => {
+    if (!mounted) return;
+    const bootShell = document.getElementById('boot-shell');
+    if (bootShell) bootShell.remove();
+  }, [mounted]);
+
   if (!mounted) {
     return null;
   }
