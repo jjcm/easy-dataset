@@ -6,8 +6,11 @@ import SearchIcon from '@mui/icons-material/Search';
 import { styles } from '@/styles/home';
 import { useTheme } from '@mui/material';
 import { motion } from 'framer-motion';
-import ParticleBackground from './ParticleBackground';
+import dynamic from 'next/dynamic';
 import { useTranslation } from 'react-i18next';
+
+// 装饰性粒子背景按需加载，不阻塞首屏
+const ParticleBackground = dynamic(() => import('./ParticleBackground'), { ssr: false });
 
 export default function HeroSection({ onCreateProject }) {
   const { t } = useTranslation();
@@ -31,18 +34,20 @@ export default function HeroSection({ onCreateProject }) {
             py: { xs: 5, md: 8 }
           }}
           component={motion.div}
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
           <Typography
-            variant={isMobile ? 'h3' : 'h1'}
+            variant="h1"
             component="h1"
             fontWeight="bold"
             sx={{
               ...styles.gradientTitle(theme),
               letterSpacing: '-1px',
               mb: 3,
+              fontSize: { xs: '1.25rem', sm: '2rem' },
+              lineHeight: { xs: 1.4, sm: 1.2 },
               textShadow: theme.palette.mode === 'dark' ? '0 0 30px rgba(139, 92, 246, 0.3)' : 'none'
             }}
           >
@@ -50,9 +55,9 @@ export default function HeroSection({ onCreateProject }) {
           </Typography>
 
           <Typography
-            variant={isMobile ? 'body1' : 'h5'}
+            variant="body1"
             component={motion.p}
-            initial={{ opacity: 0 }}
+            initial={false}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.3, duration: 0.8 }}
             color="text.secondary"
@@ -72,7 +77,7 @@ export default function HeroSection({ onCreateProject }) {
 
           <Box
             component={motion.div}
-            initial={{ opacity: 0, y: 10 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.5 }}
             sx={{
