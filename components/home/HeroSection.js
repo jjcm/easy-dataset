@@ -34,7 +34,7 @@ export default function HeroSection({ onCreateProject }) {
             py: { xs: 5, md: 8 }
           }}
           component={motion.div}
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
@@ -55,7 +55,7 @@ export default function HeroSection({ onCreateProject }) {
           <Typography
             variant={isMobile ? 'body1' : 'h5'}
             component={motion.p}
-            initial={{ opacity: 0 }}
+            initial={false}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.3, duration: 0.8 }}
             color="text.secondary"
@@ -75,7 +75,7 @@ export default function HeroSection({ onCreateProject }) {
 
           <Box
             component={motion.div}
-            initial={{ opacity: 0, y: 10 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.5 }}
             sx={{
