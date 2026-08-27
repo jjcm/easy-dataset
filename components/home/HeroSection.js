@@ -6,8 +6,11 @@ import SearchIcon from '@mui/icons-material/Search';
 import { styles } from '@/styles/home';
 import { useTheme } from '@mui/material';
 import { motion } from 'framer-motion';
-import ParticleBackground from './ParticleBackground';
+import dynamic from 'next/dynamic';
 import { useTranslation } from 'react-i18next';
+
+// 装饰性粒子背景按需加载，不阻塞首屏
+const ParticleBackground = dynamic(() => import('./ParticleBackground'), { ssr: false });
 
 export default function HeroSection({ onCreateProject }) {
   const { t } = useTranslation();

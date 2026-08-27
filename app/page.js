@@ -3,13 +3,16 @@
 import { useState, useEffect } from 'react';
 import { Container, Box, Typography, CircularProgress, Stack, useTheme } from '@mui/material';
 import ErrorOutlineIcon from '@mui/icons-material/ErrorOutline';
+import dynamic from 'next/dynamic';
 import Navbar from '@/components/Navbar/index';
 import HeroSection from '@/components/home/HeroSection';
 import ProjectList from '@/components/home/ProjectList';
-import CreateProjectDialog from '@/components/home/CreateProjectDialog';
-import MigrationDialog from '@/components/home/MigrationDialog';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
+
+// 对话框默认关闭，按需加载即可，不占首屏体积
+const CreateProjectDialog = dynamic(() => import('@/components/home/CreateProjectDialog'), { ssr: false });
+const MigrationDialog = dynamic(() => import('@/components/home/MigrationDialog'), { ssr: false });
 
 export default function Home() {
   const { t } = useTranslation();
@@ -140,14 +143,16 @@ export default function Home() {
         )}
       </Container>
 
-      <CreateProjectDialog open={createDialogOpen} onClose={() => setCreateDialogOpen(false)} />
+      {createDialogOpen && <CreateProjectDialog open={createDialogOpen} onClose={() => setCreateDialogOpen(false)} />}
 
       {/* 项目迁移对话框 */}
-      <MigrationDialog
-        open={migrationDialogOpen}
-        onClose={() => setMigrationDialogOpen(false)}
-        projectIds={unmigratedProjects}
-      />
+      {migrationDialogOpen && (
+        <MigrationDialog
+          open={migrationDialogOpen}
+          onClose={() => setMigrationDialogOpen(false)}
+          projectIds={unmigratedProjects}
+        />
+      )}
     </main>
   );
 }
